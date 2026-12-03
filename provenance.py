@@ -21,7 +21,12 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 from scipy.stats import mannwhitneyu
-from transformers import AutoModelForCausalLM, AutoTokenizer, PreTrainedModel, PreTrainedTokenizerBase
+from transformers import (
+    AutoModelForCausalLM,
+    AutoTokenizer,
+    PreTrainedModel,
+    PreTrainedTokenizerBase,
+)
 
 
 def load_texts(path: Path) -> list[str]:
@@ -120,7 +125,7 @@ def run(args: argparse.Namespace) -> dict[str, dict[str, float]]:
     c_scores = collect(control, lambda t: sc.score(t, args.k))
     results = {m: compare([s[m] for s in s_scores], [c[m] for c in c_scores]) for m in ("loss", "zlib", "min_k", "min_k_pp")}
 
-    v = lambda t: sc.verbatim(t, args.prefix, args.suffix)  # noqa: E731
+    v = lambda t: sc.verbatim(t, args.prefix, args.suffix)
     s_v, c_v = collect(suspect, v), collect(control, v)
     if s_v and c_v:
         # Mostly-zero scores make the rank test weak; full reproductions are the strong signal
