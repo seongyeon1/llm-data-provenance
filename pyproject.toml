@@ -1,0 +1,19 @@
+[project]
+name = "llm-data-provenance"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "scipy>=1.17.1",
+    "torch>=2.15.0",
+    "transformers>=5.25.1",
+]
+
+[project.optional-dependencies]
+fsd = [
+    "peft>=0.22.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
