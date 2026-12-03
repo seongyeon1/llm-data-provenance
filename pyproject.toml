@@ -1,6 +1,7 @@
 [project]
 name = "llm-data-provenance"
 version = "0.1.0"
+license = "MIT"
 requires-python = ">=3.11"
 dependencies = [
     "scipy>=1.17.1",
